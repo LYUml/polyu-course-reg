@@ -10,11 +10,7 @@ Plan subject additions and class changes in Chrome, rank backups and rehearse in
 
 Watch AMA3602 go from Basic Search to a completed Mock registration in 17 seconds.
 
-https://github.com/user-attachments/assets/be6c02f8-6cba-494e-8c71-40295e18fb79
-
-## Screenshots
-
-<img alt="Select a tutorial" src="docs/classes.png" width="250" align="top"> <img alt="Rank backup classes" src="docs/plan.png" width="250" align="top"> <img alt="Review a Mock run" src="docs/ready.png" width="250" align="top">
+https://github.com/user-attachments/assets/380f327d-7ec7-4d72-b742-0db5d6badb68
 
 ## Quick start
 
