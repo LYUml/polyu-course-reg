@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PolyU Course Reg</title>
+    <link rel="stylesheet" href="welcome.css" />
+    <script defer src="welcome.js"></script>
+  </head>
+  <body>
+    <header lang="en"><span class="mark" aria-hidden="true">P</span>PolyU Course Reg</header>
+    <main>
+      <section aria-labelledby="question" aria-describedby="english">
+        <svg viewBox="0 0 100 94" width="100" height="94" fill="none" aria-hidden="true">
+          <circle cx="50" cy="46" r="44" fill="var(--tint)" />
+          <path d="M19 56 28 42H72L81 56Z" fill="var(--fold)" />
+          <path d="M30 50H70" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" />
+          <g transform="rotate(-12 50 32)" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M32 49V10H68V55Z" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" />
+            <path d="m42 28 6 6 11-12" stroke="var(--accent)" stroke-width="3.5" />
+          </g>
+          <path d="M19 56H81V78Q81 82 77 82H23Q19 82 19 78Z" fill="var(--red)" />
+          <path d="M43 69H57" stroke="white" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <h1 id="question">是否支持 <b lang="en">lml</b> 竞选校长？</h1>
+        <p id="english" lang="en">Do you support lml’s bid for university president?</p>
+        <div class="actions">
+          <button type="button" id="yes">是 <span lang="en">Yes</span></button>
+          <button type="button" id="no">否 <span lang="en">No</span></button>
+        </div>
+        <div class="notice" role="status" aria-live="polite">
+          <p id="retry" hidden>请重新选择 <span lang="en">Please choose again.</span></p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

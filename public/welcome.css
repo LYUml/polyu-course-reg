@@ -1,0 +1,144 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fff;
+  --ink: #222023;
+  --dim: #625c60;
+  --line: #dedadd;
+  --accent: #a02337;
+  --red: #a02337;
+  --tint: #fff0f1;
+  --fold: #e6a1aa;
+  font:
+    15px/1.45 'Segoe UI',
+    'Microsoft YaHei UI',
+    system-ui,
+    sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #181818;
+    --ink: #fafafa;
+    --dim: #c3bbbe;
+    --line: #4b4548;
+    --accent: #ff9fad;
+    --red: #b52740;
+    --tint: #381e23;
+    --fold: #863949;
+  }
+}
+body,
+h1,
+p {
+  margin: 0;
+}
+body {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 650;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 7px;
+  background: var(--red);
+  color: white;
+  font-weight: 800;
+}
+main {
+  display: grid;
+  place-items: center;
+  padding: 24px 18px;
+}
+section {
+  width: min(100%, 330px);
+  text-align: center;
+}
+h1 {
+  margin: 18px 0 8px;
+  font-size: clamp(18px, 6.2vw, 24px);
+  text-wrap: balance;
+}
+h1 b {
+  color: var(--accent);
+}
+#english {
+  max-width: 27ch;
+  margin-inline: auto;
+  color: var(--dim);
+  font-size: 14px;
+  text-wrap: balance;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 30px;
+}
+button {
+  padding: 12px 4px;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  cursor: pointer;
+}
+button span {
+  margin-inline-start: 3px;
+}
+#yes {
+  color: white;
+  border-color: var(--red);
+  background: var(--red);
+}
+#yes:hover {
+  filter: brightness(1.1);
+}
+#no:hover {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.notice {
+  min-height: 54px;
+  margin-top: 16px;
+}
+#retry {
+  color: var(--accent);
+  font-weight: 600;
+}
+#retry span {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+}
+@media (max-height: 420px) {
+  main {
+    padding-block: 12px;
+  }
+  svg {
+    width: 58px;
+    height: 54px;
+  }
+  h1,
+  .actions,
+  .notice {
+    margin-top: 10px;
+  }
+}
