@@ -2,8 +2,6 @@
 
 **Disclaimer** — I built this for learning and discussion only. Any resemblance to a student trying to avoid an 8:30 am class is purely coincidental.
 
-This is an independent student project unaffiliated with PolyU. Follow the university’s [registration rules](https://support.ar.polyu.edu.hk/portal/en/kb/articles/rules-on-the-estudent-for-subject-registration). **Official mode can submit real changes.** No seat is guaranteed.
-
 Plan subject additions and class changes in Chrome, rank backups and rehearse in Mock. Reuse the saved plan in eStudent when registration opens.
 
 ## Preview
