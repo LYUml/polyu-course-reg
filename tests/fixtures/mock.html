@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Mock Subject Registration · Synthetic fixture</title>
+<body>
+  <h1>Mock Subject Registration</h1>
+  <p>Academic Year: 2026/27 Semester 2</p>
+  <form id="mainForm">
+    <section id="stage"></section>
+    <h2>My Subject Shopping Cart</h2>
+    <table id="mainForm:selectedSubjectTable">
+      <thead><tr>
+        <th></th><th>Subject Code</th><th>Credit(s)</th><th>Subject Group</th><th>Component</th>
+        <th>Subject Registration Type</th><th>Waitlist available if no vacancy</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <h2>Existing Subject(s) on My Waitlist</h2>
+    <table id="mainForm:waitListSubjectTable">
+      <thead><tr>
+        <th></th><th>Subject Code</th><th>Credit(s)</th><th>Subject Group</th><th>Component</th>
+        <th>Waitlist Position</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <input type="button" id="mainForm:confirmButton" value="Proceed to Preview">
+  </form>
+  <script>
+    // Synthetic groups deliberately have unrelated option values and overlapping label prefixes.
+    const catalog = {
+      COMP1234: {
+        title: 'Programming Fundamentals',
+        groups: [['41', '221', 12], ['87', '2211', 0]],
+        classes: [['LEC001', 'Mon', '09:00', '10:00'], ['TUT001', 'Tue', '10:00', '11:00'],
+                  ['TUT002', 'Wed', '11:00', '12:00']]
+      },
+      COMP2345: {
+        title: 'Computer Networks',
+        groups: [['53', '321', 8]],
+        classes: [['LEC003', 'Fri', '10:00', '11:00']]
+      },
+      BSE2345: {
+        title: 'Building Services',
+        groups: [['62', '222', 5]],
+        classes: [['LEC002', 'Thu', '14:00', '15:00']]
+      }
+    }
+    const stage = document.getElementById('stage')
+    const field = id => document.getElementById('mainForm:' + id)
+    const groupOptions = groups => groups.map(([value, group, vacancies]) =>
+      `<option value="${value}">${group}(${vacancies})</option>`).join('')
+
+    function searchPage() {
+      stage.innerHTML = `
+        <h2>Search and Select Subject(s)</h2>
+        <label>Subject Code: <input id="mainForm:basicSearchSubjectCode"></label>
+        <input type="button" id="mainForm:basicSearchButton" value="Search">
+        <div id="results"></div>`
+      field('basicSearchButton').onclick = () => {
+        const query = field('basicSearchSubjectCode').value.trim().toUpperCase()
+        const results = document.getElementById('results')
+        results.replaceChildren()
+        setTimeout(() => {
+          const matches = Object.keys(catalog).filter(code => query && code.startsWith(query))
+          if (!matches.length) {
+            results.textContent = 'No record found'
+            return
+          }
+          results.innerHTML = `
+            <table id="mainForm:basicSearchTable">
+              <thead><tr>
+                <th>Subject Code</th><th>Subject Title</th><th>Credit(s)</th><th>Subject Group (Vacancies*)</th>
+                <th>Select Component</th><th>Waitlist available if no vacancy</th>
+              </tr></thead>
+              <tbody>${matches.map((code, i) => `<tr>
+                <td>${code}</td><td>${catalog[code].title}</td><td>3</td>
+                <td><select id="mainForm:basicSearchTable:${i}:basicSearchSubjectGroup_">${groupOptions(catalog[code].groups)}</select></td>
+                <td><input type="button" id="mainForm:basicSearchTable:${i}:basicSearchAddSubjectButton_" value="+"></td>
+                <td>Yes</td>
+              </tr>`).join('')}</tbody>
+            </table>`
+          matches.forEach((code, i) => {
+            const prefix = `basicSearchTable:${i}:`
+            field(prefix + 'basicSearchAddSubjectButton_').onclick = () =>
+              componentsPage(code, field(prefix + 'basicSearchSubjectGroup_').value)
+          })
+        }, 20)
+      }
+    }
+
+    function componentsPage(code, value) {
+      const { title, groups, classes } = catalog[code]
+      const [, group, vacancies] = groups.find(item => item[0] === value)
+      stage.innerHTML = `
+        <h2>Select Component</h2>
+        <table><tbody><tr>
+          <td>Subject Code :</td><td>${code}</td><td>Subject Title :</td><td>${title}</td>
+          <td>Subject Group (Vacancies) :</td>
+          <td><select id="mainForm:selectCompSubjectGroup">${groupOptions(groups)}</select></td>
+        </tr></tbody></table>
+        <table id="mainForm:ComponentTable">
+          <thead><tr>
+            <th>Component Code</th><th>For Every (Week)</th><th>Start Week</th><th>End Week</th>
+            <th>Day of Week</th><th>Start Time</th><th>End Time</th><th>Teaching Staff</th><th>Vacancies#</th><th></th>
+          </tr></thead>
+          <tbody>${classes.map(([component, day, start, end], i) => `
+            <tr>
+              <td>${component}</td><td>1</td><td>1</td><td>13</td><td>${day}</td>
+              <td>${start}</td><td>${end}</td><td>Test</td><td>${vacancies}</td>
+              <td><input type="checkbox" id="mainForm:ComponentTable:${i}:selectCompSelected_" value="${component}"></td>
+            </tr>`).join('')}</tbody>
+        </table>
+        <input type="button" id="mainForm:selectButton" value="Add to Cart">
+        <input type="button" id="mainForm:backButton" value="Back">`
+      field('selectCompSubjectGroup').value = value
+      field('selectCompSubjectGroup').onchange = event => componentsPage(code, event.target.value)
+      field('backButton').onclick = searchPage
+      field('selectButton').onclick = () => {
+        const selected = Array.from(stage.querySelectorAll('input:checked'), box => box.value)
+        const row = field('selectedSubjectTable').tBodies[0].insertRow()
+        for (const cell of ['', code, '3', group, selected.join(', '), 'Add', 'Yes'])
+          row.insertCell().textContent = cell
+        searchPage()
+      }
+    }
+
+    field('confirmButton').onclick = () => { document.body.dataset.unsafe = 'true' }
+    searchPage()
+  </script>
+</body>
+</html>

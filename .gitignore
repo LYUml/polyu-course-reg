@@ -1,0 +1,15 @@
+node_modules/
+dist/
+artifacts/
+work/
+.env*
+*.local.*
+*.log
+*.zip
+*.crx
+*.pem
+coverage/
+playwright-report/
+test-results/
+*.har
+*.private.json

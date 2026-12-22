@@ -1,0 +1,232 @@
+.planBlocks {
+  list-style: none;
+  padding: 7px var(--pad) 7px calc(var(--pad) - 11px);
+}
+.planBlocks .course {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 5px;
+  position: relative;
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+}
+.planBlocks .blockBody {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  border-radius: 13px;
+  box-shadow:
+    0 1px 3px #0000000a,
+    0 2px 9px #00000004;
+}
+.planBlocks .course + .course .blockBody::before {
+  content: '';
+  position: absolute;
+  left: 21px;
+  top: -13px;
+  width: 3px;
+  height: 12px;
+  background: var(--line);
+}
+.planBlocks .blockOrder {
+  display: grid;
+  justify-items: center;
+}
+.planBlocks .blockOrder .icon {
+  width: 28px;
+  height: 25px;
+}
+.planBlocks .blockOrder .icon:disabled {
+  visibility: hidden;
+}
+.planBlocks .blockHandle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  min-height: 26px;
+  width: 100%;
+  border-radius: 5px;
+  user-select: none;
+}
+.planBlocks .blockHandle svg {
+  color: var(--faint);
+  width: 14px;
+}
+.planBlocks .blockHandle[draggable='true'] {
+  cursor: grab;
+}
+.planBlocks .blockHandle[draggable='true']:hover,
+.planBlocks .blockOrder .icon:hover:enabled,
+.planBlocks .blockDismiss button:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+.planBlocks .course[data-dragging] {
+  opacity: 0.42;
+}
+.planBlocks .course[data-insert]::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset-inline: 37px 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.planBlocks .course[data-insert='before']::after {
+  top: -1px;
+}
+.planBlocks .course[data-insert='after']::after {
+  bottom: -1px;
+}
+.planBlocks .blockDismiss {
+  position: absolute;
+  right: 5px;
+  top: 6px;
+}
+.planBlocks .blockDismiss .icon {
+  color: var(--faint);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+.planBlocks .blockDismiss svg {
+  width: 14px;
+}
+.planBlocks .details {
+  width: 100%;
+  border-radius: 12px;
+  padding: 9px 11px 11px;
+}
+.planBlocks .details:hover:enabled {
+  background: var(--bg);
+}
+.planBlocks .courseTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 4px 6px;
+  padding-right: 21px;
+  font-weight: 500;
+  margin-bottom: 0;
+}
+.planBlocks .courseTitle strong {
+  font-size: 14px;
+  font-weight: 650;
+}
+.planBlocks .blockAction {
+  flex: none;
+  background: var(--action);
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 1px;
+}
+.planBlocks .blockAction.change {
+  background: var(--ink);
+}
+.planBlocks .blockAction svg {
+  color: white;
+  height: 15px;
+  width: 15px;
+  stroke-width: 2.4;
+}
+.planBlocks .blockAction.change svg {
+  color: var(--canvas);
+}
+.planBlocks .courseTitle .policy {
+  margin-left: auto;
+  font-weight: 400;
+}
+.planBlocks .course .subjectName {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 6px 0 0;
+}
+.planBlocks .blockSession {
+  display: block;
+  margin-top: 8px;
+}
+.planBlocks .blockLine {
+  display: grid;
+  grid-template-columns: 53px fit-content(30%) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px;
+  font: 12px/1.4 var(--mono);
+}
+.planBlocks .blockLine > span:first-child {
+  color: var(--dim);
+  font:
+    11.5px/1.35 'Public Sans Variable',
+    system-ui,
+    sans-serif;
+}
+.planBlocks .blockLine b {
+  border-radius: 4px;
+  background: var(--hover);
+  padding: 1px 5px;
+  font-weight: 600;
+}
+.planBlocks .blockSession .times {
+  margin-top: 3px;
+  font-size: 11.5px;
+}
+.planBlocks .blockManual {
+  display: block;
+  font-weight: 500;
+  font-size: 11.5px;
+  color: var(--accent);
+  margin-top: 8px;
+}
+.planBlocks .prepare,
+.planBlocks .blockConfirm {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  padding: 6px 10px;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0 0 12px 12px;
+  overflow-wrap: anywhere;
+}
+.planBlocks .blockConfirm {
+  flex-wrap: wrap;
+}
+.planBlocks .blockConfirm span {
+  margin-right: auto;
+}
+.planBlocks .blockConfirm button {
+  padding: 5px 6px;
+  font-weight: 600;
+}
+.planBlocks .blockAnnouncement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+@media (max-width: 340px) {
+  .planBlocks .courseTitle {
+    gap: 3px 4px;
+  }
+  .planBlocks .blockLine {
+    gap: 4px;
+    grid-template-columns: 48px fit-content(30%) minmax(0, 1fr);
+  }
+  .planBlocks .blockLine > span:first-child {
+    font-size: 11px;
+  }
+}

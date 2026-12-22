@@ -1,0 +1,33 @@
+{
+  "name": "polyu-course-reg",
+  "version": "0.11.4",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build && node scripts/build.mjs",
+    "test": "vitest run",
+    "benchmark": "node scripts/benchmark.mjs",
+    "e2e": "node scripts/integration.mjs && node scripts/e2e.mjs && node scripts/pagination.mjs && node scripts/changes.mjs && node scripts/postback.mjs && node scripts/launch.mjs && node scripts/mock-finish.mjs",
+    "format": "prettier --write src scripts tests/*.ts index.html public/manifest.json",
+    "visual": "node scripts/visual.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/public-sans": "^5.3.1",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

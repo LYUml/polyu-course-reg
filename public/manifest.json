@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "PolyU Course Reg",
+  "description": "Plan ranked groups, rehearse on Mock and prepare your selection in a single eStudent tab.",
+  "version": "0.11.4",
+  "minimum_chrome_version": "116",
+  "action": { "default_title": "Open Course Reg" },
+  "icons": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png" },
+  "side_panel": { "default_path": "index.html" },
+  "permissions": ["sidePanel", "storage", "alarms", "notifications", "scripting"],
+  "host_permissions": ["https://www38.polyu.edu.hk/*"],
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www38.polyu.edu.hk/eStudent/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
