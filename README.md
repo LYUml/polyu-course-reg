@@ -6,7 +6,7 @@ This is an independent student project unaffiliated with PolyU. Follow the unive
 
 Plan subject additions and class changes in Chrome, rank backups and rehearse in Mock. Reuse the saved plan in eStudent when registration opens.
 
-<img alt="Select a tutorial" src="docs/classes.png" width="250"> <img alt="Rank backup classes" src="docs/plan.png" width="250"> <img alt="Review a Mock run" src="docs/ready.png" width="250">
+<img alt="Select a tutorial" src="docs/classes.png" width="250" align="top"> <img alt="Rank backup classes" src="docs/plan.png" width="250" align="top"> <img alt="Review a Mock run" src="docs/ready.png" width="250" align="top">
 
 ## Quick start
 
